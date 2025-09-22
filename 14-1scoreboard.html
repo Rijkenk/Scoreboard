@@ -916,13 +916,15 @@ $(document).on("pageshow","#Scoreboard",function(){ // Wenn Page #Scoreboard gel
 			$('#rechterZaehler').fadeIn('slow');
 			$('#linkerZaehler').fadeIn('slow', function(){
 				if (punkte1 >= runTo){
-					$("#lblGewonnen").text("Links heeft GEWONNEN");
+  				var playerWin = $('#playerNameInputL').val();
+					$("#lblGewonnen").text(playerWin + " heeft GEWONNEN");
 					$("#popupGewonnen").popup("open");
 				}
 				if (punkte2 >= runTo){
-					$("#lblGewonnen").text("Rechts heeft GEWONNEN");
-					$("#popupGewonnen").popup("open");
-				}
+  				var playerWin = $('#playerNameInputR').val();
+  				$("#lblGewonnen").text(playerWin + " heeft GEWONNEN");
+  				$("#popupGewonnen").popup("open");
+}
 				$("#xZUy").html("Race naar : " + runTo + "<br>" + punkte1 +" : "+ punkte2);
 				$('#xZUy').css("text-align", "center");
 				aktualisiereStats();
@@ -985,8 +987,7 @@ $(document).on("pageshow","#Scoreboard",function(){ // Wenn Page #Scoreboard gel
 	}
 </script> </head>
   <body onload="setInterval(DateTime, 1000);">
-    <div id="Scoreboard" data-role="page">
-      <!-- Header -->
+    <div id="Scoreboard" data-role="page"> <!-- Header -->
       <div data-role="header" data-position="fixed">
         <div class="ui-grid-b">
           <div class="ui-block-a"><!-- linker Block -->
@@ -1024,6 +1025,8 @@ $(document).on("pageshow","#Scoreboard",function(){ // Wenn Page #Scoreboard gel
 			</style>
           <!-- linker Block -->
           <div id="lBlock" class="ui-block-a" style="background-color:;" align="center"><!-- linker Block -->
+			  <!-- Textbox for entering name -->
+  <input type="text" id="playerNameInputL" placeholder="Enter Name" style="font-size: 16px; padding: 0.3em; margin-bottom: 0.5em; width: 80%; text-align: center;">
             <p id="spielerNameL" style="font-size: 36px;font-weight: bold;margin-top: 0em;">
             </p>
             <p id="linkerZaehler" class="Zaehler" style="font-size: 160px;font-weight: bold;margin-top: -0.25em;">0</p>
@@ -1076,6 +1079,8 @@ $(document).on("pageshow","#Scoreboard",function(){ // Wenn Page #Scoreboard gel
           <!-- Ende mittel Block -->
           <!-- rechter Block -->
           <div id="rBlock" class="ui-block-c" style="background-color:;" align="center">
+			  <!-- Textbox for entering name -->
+  <input type="text" id="playerNameInputR" placeholder="Enter Name" style="font-size: 16px; padding: 0.3em; margin-bottom: 0.5em; width: 80%; text-align: center;">
             <p id="spielerNameR" style="font-size: 36px;font-weight: bold;margin-top: 0em;">
             </p>
             <p id="rechterZaehler" class="Zaehler" style="font-size: 160px;font-weight: bold;margin-top: -0.25em;">0</p>
